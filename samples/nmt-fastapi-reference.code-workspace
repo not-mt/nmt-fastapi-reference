@@ -31,7 +31,7 @@
           "'",
           "bash",
           "--rcfile",
-          "./.local/activate.env",
+          "${workspaceFolder}/.local/activate.env",
           "||",
           "bash",
           "--login",
@@ -46,7 +46,7 @@
         "path": "bash",
         "args": [
           "--rcfile",
-          "./.local/activate.env"
+          "${workspaceFolder}/.local/activate.env"
         ]
       }
     },

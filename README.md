@@ -35,6 +35,14 @@ git clone https://github.com/not-mt/nmt-fastapi-reference.git
 cd nmt-fastapi-reference
 ```
 
+Copy the activation sample into place — the entry point the block below
+sources is the values sample; the live `.local/` files are per-machine
+and gitignored:
+
+```bash
+cp -urv samples/.local .
+```
+
 Create a virtual environment and install Poetry. The venv goes where the
 entry point's `VENV_DIR` points — `.venv` on Windows, `.local/venv` on
 Linux — and sourcing the entry point activates it, so Poetry installs
