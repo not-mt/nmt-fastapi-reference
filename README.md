@@ -35,11 +35,18 @@ git clone https://github.com/not-mt/nmt-fastapi-reference.git
 cd nmt-fastapi-reference
 ```
 
-Create a virtual environment and install Poetry:
+Create a virtual environment and install Poetry. The venv goes where the
+entry point's `VENV_DIR` points — `.venv` on Windows, `.local/venv` on
+Linux — and sourcing the entry point activates it, so Poetry installs
+into the venv:
 
 ```bash
-test -d .venv || python -m venv .venv
-source .venv/Scripts/activate
+case "$(uname -s 2>/dev/null)" in
+  MINGW*|MSYS*|CYGWIN*) VENV_DIR=".venv" ;;
+  *)                    VENV_DIR=".local/venv" ;;
+esac
+test -d "$VENV_DIR" || python -m venv "$VENV_DIR"
+source .local/activate.env
 pip install poetry
 cp samples/poetry.toml .
 ```
@@ -75,7 +82,7 @@ These files will be excluded by `.gitignore`, and you may customize however you 
   - Template of how to start the project in VS Code's debugger; adjust if necessary
 - **nmt-fastapi-reference.code-workspace**
   - Sensible defaults are specified here and may be customized as necessary
-  - A `terminal.integrated.defaultProfile.windows` is set to use the `.local/activate.env` file when starting new terminals
+  - `terminal.integrated.defaultProfile.windows` and `terminal.integrated.defaultProfile.linux` are set to use the `.local/activate.env` file when starting new terminals
 
 **NOTE:** You can update `PROJECTS` in `.local/activate.env` file manually, or you can use this command to update it for you. This will set the value to the parent directory of your current directory:
 
